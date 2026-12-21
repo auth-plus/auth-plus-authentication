@@ -1,7 +1,3 @@
-import * as dotenv from 'dotenv'
-
-dotenv.config({ quiet: true })
-
 interface EnvVar extends NodeJS.ProcessEnv {
   NODE_ENV: 'development' | 'production' | 'test'
   PORT: string

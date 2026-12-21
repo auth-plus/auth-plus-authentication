@@ -22,11 +22,13 @@ export const sdk = new NodeSDK({
   traceExporter: new OTLPTraceExporter({
     url: OTLP_ENDPOINT,
   }),
-  logRecordProcessor: new SimpleLogRecordProcessor({
-    exporter: new OTLPLogExporter({
-      url: OTLP_ENDPOINT,
+  logRecordProcessors: [
+    new SimpleLogRecordProcessor({
+      exporter: new OTLPLogExporter({
+        url: OTLP_ENDPOINT,
+      }),
     }),
-  }),
+  ],
   // 3. Auto-instrument HTTP, Express, and Pino
   instrumentations: [
     new HttpInstrumentation(),
