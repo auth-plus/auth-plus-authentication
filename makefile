@@ -27,7 +27,7 @@ dev:
 ci:
 	npm run lint:check
 	npm run build:check
-	npm test
+	docker compose exec -it api npm test
 
 .PHONY: test/mutation
 test/mutation:

@@ -10,10 +10,20 @@ services:
     env_file:
       - .env
     environment:
+      - PORT=5000
+      - APP_NAME=auth-plus-authentication
+      - NODE_ENV=development
+      - JWT_SECRET=hVYnpAfL3GZpRRnpSRvK
       - DATABASE_HOST=database
+      - DATABASE_USER=root
+      - DATABASE_PASSWORD=db_password
+      - DATABASE_DATABASE=auth
+      - DATABASE_PORT=5432
       - CACHE_URL=cache
+      - KAFKA_URL=kafka
       - OTEL_EXPORTER_OTLP_ENDPOINT=http://otelcol:4317
-      - OTEL_SERVICE_NAME=auth-service
+      - OTEL_SERVICE_NAME=auth-plus-authentication
+      - LOG_LEVEL=debug
     volumes:
       - .:/app
       - /app/node_modules
